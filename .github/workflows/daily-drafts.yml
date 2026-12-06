@@ -1,4 +1,4 @@
-name: Draft ide harian AISongMeda4
+name: Draft ide dan video AISongMeda4
 
 on:
   workflow_dispatch:
@@ -18,11 +18,19 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Pasang FFmpeg dan Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install Pillow
       - name: Buat draf ide
         run: python scripts/generate_drafts.py
-      - name: Simpan hasil sebagai artefak
+      - name: Render video dari lagu original (jika tersedia)
+        run: python scripts/render_videos.py
+      - name: Simpan draf sebagai artefak
         uses: actions/upload-artifact@v4
         with:
-          name: draf-aisongmeda4
+          name: hasil-aisongmeda4
           path: output/
           retention-days: 7
