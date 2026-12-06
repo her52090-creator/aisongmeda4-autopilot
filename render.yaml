@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: aisongmeda4-dashboard
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
