@@ -1,0 +1,36 @@
+name: Jalankan video AISongMeda4 sekarang
+
+on:
+  push:
+    paths:
+      - ".run-video-now"
+
+permissions:
+  contents: read
+
+jobs:
+  create-drafts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pasang FFmpeg dan Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install Pillow
+      - name: Buat draf ide
+        run: python scripts/generate_drafts.py
+      - name: Render video dari lagu original
+        run: python scripts/render_videos.py
+      - name: Simpan hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-aisongmeda4-sekarang
+          path: output/
+          retention-days: 7
