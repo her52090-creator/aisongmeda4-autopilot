@@ -1,20 +1,27 @@
 # AISongMeda4 Autopilot — mode gratis awal
 
-Repositori ini memakai GitHub Actions untuk menjalankan tugas terjadwal tanpa Render dan tanpa memasukkan kartu pembayaran.
+Proyek ini memakai GitHub Actions, tanpa Render dan tanpa memasukkan kartu pembayaran.
 
-## Yang sudah disiapkan
-- Workflow harian pukul 01:00 UTC (08:00 WIB).
-- Bisa dijalankan manual melalui tab **Actions**.
-- Menghasilkan file `daily-drafts.json` sebagai artefak yang bisa diunduh.
-- Tidak ada proses upload YouTube. Persetujuan manual tetap wajib.
+## Otomatisasi yang tersedia
+- Workflow terjadwal setiap hari pukul 08.00 WIB dan bisa dijalankan manual lewat tab **Actions**.
+- Membuat 3 draf ide: 2 Shorts dan 1 video panjang.
+- Jika tersedia file lagu original di `assets/original_track.mp3`, workflow merender 2 video vertikal 30 detik dan 1 video horizontal memakai FFmpeg.
+- Hasil disimpan sebagai artefak GitHub Actions selama 7 hari.
+- **Tidak ada upload YouTube otomatis. Persetujuan manual tetap wajib.**
 
-## Batasan tahap awal
-Workflow ini hanya menghasilkan 3 draf template. Ini belum melakukan riset tren langsung, belum memakai model AI untuk menulis naskah, belum membuat audio/video, dan belum terhubung ke YouTube. Tidak menjanjikan server aktif 24 jam.
+## Cara menyediakan audio
+1. Buka repositori, pilih **Add file → Create new file**.
+2. Isi nama file: `assets/original_track.mp3` tidak bisa dibuat dari editor teks; gunakan **Add file → Upload files** untuk mengunggah MP3.
+3. Pastikan Anda memiliki hak atas rekaman dan komposisinya.
+4. Buka **Actions** → **Draft ide dan video AISongMeda4** → **Run workflow**.
+5. Setelah selesai, unduh artefak **hasil-aisongmeda4**.
 
-## Cara menjalankan
-1. Buka tab **Actions** di repositori.
-2. Pilih **Draft ide harian AISongMeda4**.
-3. Tekan **Run workflow**.
-4. Setelah selesai, unduh artefak **draf-aisongmeda4**.
+## Batasan yang masih ada
+- Belum melakukan riset tren real-time.
+- Belum menghasilkan komposisi musik atau vokal AI baru. Workflow hanya mengemas lagu original yang Anda sediakan menjadi video visualizer sederhana.
+- Belum terhubung ke YouTube Data API; tidak ada video yang diunggah.
+- Tidak berjalan sebagai server 24 jam. GitHub Actions berjalan saat jadwal atau saat dipicu, dengan batas pemakaian sesuai kebijakan GitHub.
+- Audio harus berupa file MP3 dan durasinya menentukan panjang video utama.
 
-Workflow berjalan terjadwal setiap hari. GitHub Actions untuk repositori publik memiliki kebijakan dan batas penggunaan GitHub yang dapat berubah.
+## Biaya
+Tidak memerlukan Render atau kartu pembayaran. Penggunaan GitHub Actions tunduk pada kebijakan dan batas gratis GitHub yang dapat berubah.
