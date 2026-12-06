@@ -1,0 +1,1 @@
+Letakkan file lagu ORIGINAL milik Anda di folder ini dengan nama original_track.mp3. Pastikan Anda memiliki hak atas audio dan komposisinya. File ini tidak diunggah ke YouTube oleh workflow.
